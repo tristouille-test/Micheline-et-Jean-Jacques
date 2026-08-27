@@ -1,0 +1,247 @@
+# Regles de tri de la boite tristanhautil@gmail.com.
+#
+# Ce fichier est la source de verite unique. Il alimente deux choses :
+#   - `mej filters sync`, qui cree les filtres Gmail natifs (agissent a
+#     l'arrivee du mail, cote serveur, sans qu'aucun script ne tourne) ;
+#   - `mej triage`, qui rattrape ce que les filtres n'ont pas su classer.
+# Les deux ne peuvent donc pas diverger.
+#
+# L'ordre compte : la premiere regle qui correspond gagne, les suivantes sont
+# ignorees pour ce mail. Mettre les protections en haut.
+
+version: 1
+
+settings:
+  # Label pose sur tout ce qui est candidat a la suppression. La revue
+  # hebdomadaire du dimanche vide ce label apres validation.
+  review_label: "À valider (suppr.)"
+  # Aucune regle n'a le droit de supprimer. Passer a true pour autoriser
+  # `trash: true` dans les regles ci-dessous.
+  allow_trash: false
+
+rules:
+
+  # --------------------------------------------------------------------
+  # Protections. Elles ne classent presque rien, elles empechent les
+  # regles suivantes d'attraper du courrier important.
+  # --------------------------------------------------------------------
+
+  - id: protect-famille
+    description: Famille et proches, jamais touche
+    match:
+      from:
+        - a.sotgiu@free.fr
+        - souliergs@gmail.com
+        - sotgiu.tristan@gmail.com
+        - astodge@icloud.com
+    actions:
+      never_spam: true
+      mark_important: true
+    native_filter: true
+
+  - id: protect-colas-ecole
+    description: Alternance COLAS, Eurovia, universite de Nantes
+    match:
+      from:
+        - colas.com
+        - colasway.com
+        - eurovia.com
+        - univ-nantes.fr
+        - etu.univ-nantes.fr
+    actions:
+      labels: ["COLAS-École"]
+      never_spam: true
+      mark_important: true
+    native_filter: true
+
+  - id: protect-fleckinho
+    description: Contenu paye, doit rester trouvable et en inbox
+    match:
+      from:
+        - fleckinho.com
+    actions:
+      labels: ["Contenu payé - à extraire"]
+      never_spam: true
+    native_filter: true
+
+  - id: protect-linkedin-messages
+    description: Vrais messages LinkedIn (InMail recruteurs), pas des notifs
+    match:
+      from:
+        - messages-noreply@linkedin.com
+        - inmail-hit-reply@linkedin.com
+    actions:
+      never_spam: true
+    native_filter: true
+
+  # --------------------------------------------------------------------
+  # Le bruit. Archive et flague pour la revue du dimanche.
+  # --------------------------------------------------------------------
+
+  - id: linkedin-bruit
+    description: "Votre profil a ete vu 7 fois cette semaine, et compagnie"
+    match:
+      from:
+        - linkedin.com
+      has_words:
+        - "consulté votre profil"
+        - "vues de votre profil"
+        - "viewed your profile"
+        - "profile views"
+        - "apparu dans les recherches"
+        - "apparaissez dans"
+        - "vous connaissez peut-être"
+        - "people you may know"
+        - "offres d'emploi"
+        - "postes qui pourraient"
+        - "recommandé pour vous"
+        - "félicitez"
+        - "anniversaire de travail"
+        - "nouvelles de votre réseau"
+        - "développez votre réseau"
+        - "invitation en attente"
+    actions:
+      labels: ["Notifs-Réseaux"]
+      flag_for_review: true
+      archive: true
+      mark_read: true
+      never_important: true
+    native_filter: true
+
+  - id: reseaux-sociaux
+    description: Tout ce que Gmail classe en social, hors vrais messages LinkedIn
+    match:
+      category: social
+      not_from:
+        - messages-noreply@linkedin.com
+        - inmail-hit-reply@linkedin.com
+    actions:
+      labels: ["Notifs-Réseaux"]
+      flag_for_review: true
+      archive: true
+      mark_read: true
+      never_important: true
+    native_filter: true
+
+  - id: promotions
+    description: Tout ce que Gmail classe deja en promotion
+    match:
+      category: promotions
+      not_from:
+        - fleckinho.com
+        - colas.com
+        - colasway.com
+        - univ-nantes.fr
+        - etu.univ-nantes.fr
+    actions:
+      labels: ["Promos"]
+      flag_for_review: true
+      archive: true
+      mark_read: true
+      never_important: true
+    native_filter: true
+
+  - id: pub-expediteurs-connus
+    description: Retail et coaching deja reperes dans la boite
+    match:
+      from:
+        - celio.com
+        - email.celio.com
+        - benjamindeleuze.fr
+    actions:
+      labels: ["Promos"]
+      flag_for_review: true
+      archive: true
+      mark_read: true
+      never_important: true
+    native_filter: true
+
+  # --------------------------------------------------------------------
+  # Transactionnel. On garde, mais hors inbox.
+  # --------------------------------------------------------------------
+
+  - id: finance-crypto
+    description: Crypto, banque, paiement
+    match:
+      from:
+        - kraken.com
+        - okx.com
+        - mailer2.okx.com
+        - nexo.io
+        - ether.fi
+        - realt.co
+        - revolut.com
+        - paypal.com
+        - paypal.fr
+        - boursorama.com
+        - boursobank.com
+        - binance.com
+        - coinbase.com
+        - vancelian.com
+        - automata-network.com
+    actions:
+      labels: ["Finance/Crypto"]
+      archive: true
+      never_spam: true
+    native_filter: true
+
+  - id: voyage
+    description: Transport, billets, reservations
+    match:
+      from:
+        - sncf.com
+        - sncf-connect.com
+        - connect.sncf
+        - monidentifiant.sncf
+        - opodo.fr
+        - opodo.com
+        - airfrance.fr
+        - transavia.com
+        - easyjet.com
+        - ryanair.com
+        - batikair.com
+        - iledefrance-mobilites.fr
+    actions:
+      labels: ["Voyage"]
+      archive: true
+      never_spam: true
+    native_filter: true
+
+  - id: admin-factures
+    description: Factures, energie, telephone, impots, recus d'achat
+    match:
+      from:
+        - sosh.fr
+        - orange.fr
+        - octopusenergy.fr
+        - mygercop.com
+        - paysdelaloire.fr
+        - impots.gouv.fr
+        - ameli.fr
+        - googleplay-noreply@google.com
+        - payments-noreply@google.com
+        - no_reply@email.apple.com
+    actions:
+      labels: ["Admin-Factures"]
+      archive: true
+      never_spam: true
+    native_filter: true
+
+  # --------------------------------------------------------------------
+  # Filet. Uniquement cote triage : trop subjectif pour un filtre natif.
+  # --------------------------------------------------------------------
+
+  - id: notifications-automatiques
+    description: Notifications machine sans interet retrospectif
+    match:
+      from:
+        - drive-shares-dm-noreply@google.com
+        - forms-receipts-noreply@google.com
+        - noreply@github.com
+        - no-reply@accounts.google.com
+        - noreply@medium.com
+    actions:
+      labels: ["Notifs-Réseaux"]
+      archive: true
+      mark_read: true
+    native_filter: false

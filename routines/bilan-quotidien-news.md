@@ -4,6 +4,10 @@
 - **Cron** : `0 6 * * *` (UTC) → 08h00 à Paris en heure d'été, 07h00 en heure d'hiver
 - **Mode** : session fraîche à chaque déclenchement
 
+> **Encore active, mais destinee a etre desactivee.** Remplacee par `mej recap` et le workflow `.github/workflows/recap.yml`.
+> La garder allumee tant que les secrets GitHub ne sont pas en place ; une fois
+> les workflows en marche, la desactiver pour eviter le doublon.
+
 Le prompt exact envoyé à la routine est le bloc ci-dessous.
 
 ---

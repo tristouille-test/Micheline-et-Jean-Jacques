@@ -1,5 +1,14 @@
 # Filtres Gmail — mode d'emploi
 
+> `mailFilters.xml` est **généré** depuis `config/rules.yaml` par
+> `python -m mej.cli filters --export-xml gmail/mailFilters.xml`. Ne pas
+> l'éditer à la main : la prochaine génération écraserait les modifications, et
+> un test du dépôt échoue si le fichier a divergé des règles.
+>
+> Ce fichier est la voie sans installation. Si le programme est installé,
+> `python -m mej.cli filters --apply` pose les mêmes filtres directement par
+> l'API, sans passer par l'import manuel.
+
 ## Pourquoi des filtres et pas une routine
 
 Une routine Claude tourne une fois par jour, coûte du quota, et ne voit un mail
@@ -18,13 +27,13 @@ prennent tout le volume, la routine ne s'occupe plus que du reste.
 3. Onglet **Filtres et adresses bloquées**.
 4. Tout en bas : **Importer des filtres**.
 5. Choisir le fichier `mailFilters.xml` de ce dépôt, puis **Ouvrir le fichier**.
-6. Gmail affiche les 15 filtres. Cocher **Appliquer les nouveaux filtres aux
+6. Gmail affiche les filtres. Cocher **Appliquer les nouveaux filtres aux
    conversations existantes** si tu veux qu'ils nettoient aussi le passé
    (recommandé), puis **Créer des filtres**.
 
-## Ce que font les 15 filtres
+## Ce que font les filtres
 
-### Protections (4 filtres) — passent en premier
+### Protections — passent en premier
 
 | Expéditeurs | Effet |
 |---|---|
@@ -33,7 +42,7 @@ prennent tout le volume, la routine ne s'occupe plus que du reste.
 | fleckinho.com | label « Contenu payé - à extraire », jamais en spam, reste en inbox |
 | messages-noreply@linkedin.com, inmail-hit-reply@linkedin.com | jamais en spam, reste en inbox — ce sont de vrais messages, souvent des recruteurs |
 
-### Le bruit LinkedIn (2 filtres)
+### Le bruit LinkedIn
 
 Ciblent les mails LinkedIn contenant « consulté votre profil », « vues de votre
 profil », « vous connaissez peut-être », « félicitez », « anniversaire de
@@ -45,12 +54,12 @@ Effet : label `Notifs-Réseaux` + label `À valider (suppr.)` + archivé + marqu
 
 Les vrais messages LinkedIn sont explicitement exclus par le filtre.
 
-### Les autres réseaux (2 filtres)
+### Les autres réseaux
 
 Tout ce que Gmail classe en `category:social` (Facebook, Instagram, X, TikTok,
 Discord, YouTube, Reddit…), sauf les vrais messages LinkedIn. Même traitement.
 
-### La pub (4 filtres)
+### La pub
 
 Tout ce que Gmail classe en `category:promotions` — c'est la classification que
 Gmail fait déjà tout seul, on ne fait que l'exploiter. Plus une règle sur les
@@ -62,7 +71,7 @@ Les expéditeurs protégés (fleckinho, COLAS, université) sont exclus, au cas 
 Gmail les classerait par erreur en promotion — ce qui arrive : `fleckinho.com`
 est effectivement classé `category:promotions` par Gmail aujourd'hui.
 
-### Le transactionnel (3 filtres)
+### Le transactionnel
 
 Finance/crypto, voyage/transport, factures/admin. Ces mails sont utiles à garder
 mais n'ont rien à faire en inbox : ils sont labellisés et archivés, jamais
@@ -79,27 +88,10 @@ C'est volontaire : c'est le fonctionnement déjà en place, et un filtre qui
 supprime silencieusement finit toujours par manger un mail important sans que
 personne ne s'en aperçoive.
 
-**Pour passer en suppression directe** malgré tout : dans le fichier XML,
-remplacer sur le filtre voulu
-
-```xml
-<apps:property name='shouldArchive' value='true'/>
-```
-
-par
-
-```xml
-<apps:property name='shouldTrash' value='true'/>
-```
-
-puis réimporter.
-
-## Le filtre agressif optionnel
-
-En bas du XML, un filtre supplémentaire est présent mais commenté. Il attrape
-tout mail contenant un lien de désinscription. Il ramasse beaucoup, mais il
-ramasse aussi du transactionnel légitime. À n'activer que si les 15 filtres ne
-suffisent pas : retirer les balises de commentaire qui l'encadrent et réimporter.
+**Pour passer en suppression directe** malgré tout : dans `config/rules.yaml`,
+mettre `settings.allow_trash: true`, puis remplacer `archive: true` par
+`trash: true` sur la règle voulue, et régénérer. Le double verrou est
+volontaire — une règle qui supprime ne doit jamais s'écrire par distraction.
 
 ## Vérifier que ça marche
 
@@ -109,5 +101,6 @@ Une semaine après l'import :
 - `label:Promos newer_than:7d` → doit contenir les pubs de la semaine
 - `in:inbox newer_than:7d` → ne doit plus contenir ni pub ni notif de réseau
 
-Si un mail important s'est fait attraper, l'ajouter aux expéditeurs du filtre
-de protection correspondant (bloc 1 du XML) et réimporter.
+Si un mail important s'est fait attraper, ajouter son expéditeur à la règle de
+protection correspondante dans `config/rules.yaml`, régénérer le XML et
+réimporter — ou lancer `python -m mej.cli filters --apply`.

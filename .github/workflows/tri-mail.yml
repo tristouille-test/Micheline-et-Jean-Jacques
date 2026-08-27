@@ -1,0 +1,44 @@
+name: Tri de la boite mail
+
+# 21:00 UTC, soit 23h a Paris en ete et 22h en hiver. L'heure exacte n'a aucune
+# importance ici, contrairement au bilan : ce qui compte est de ne jamais
+# tomber sur le creneau du matin.
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Ecrire pour de vrai (sinon execution a blanc)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: tri-mail
+  cancel-in-progress: false
+
+jobs:
+  tri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
+      MEJ_USER_EMAIL: ${{ vars.MEJ_USER_EMAIL || 'tristanhautil@gmail.com' }}
+      APPLY: ${{ (github.event_name == 'schedule' || inputs.apply) && '--apply' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      # Remet les filtres natifs en phase avec config/rules.yaml. Sans
+      # changement dans les regles, l'operation ne fait rien.
+      - name: Synchroniser les filtres Gmail
+        run: python -m mej.cli filters $APPLY
+
+      # Rattrape ce que les filtres n'ont pas attrape : les mails deja presents
+      # avant leur installation, et les criteres trop souples pour un filtre.
+      - name: Trier les mails recents
+        run: python -m mej.cli triage --query "in:inbox newer_than:3d" --limit 200 $APPLY

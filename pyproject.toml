@@ -1,0 +1,18 @@
+[project]
+name = "mej"
+version = "1.0.0"
+description = "Tri Gmail et bilan quotidien des news pour tristanhautil@gmail.com"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+mej = "mej.cli:main"
+
+[tool.setuptools]
+packages = ["mej"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

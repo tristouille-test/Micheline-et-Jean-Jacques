@@ -4,6 +4,10 @@
 - **Cron** : `0 21 * * *` (UTC) → 23h00 à Paris en heure d'été
 - **Mode** : session fraîche à chaque déclenchement
 
+> **Encore active, mais destinee a etre desactivee.** Remplacee par `mej triage` et le workflow `.github/workflows/tri-mail.yml`.
+> La garder allumee tant que les secrets GitHub ne sont pas en place ; une fois
+> les workflows en marche, la desactiver pour eviter le doublon.
+
 Déplacée de `0 6 * * *` à `0 21 * * *` le 27 août 2026 : elle entrait en
 concurrence avec le bilan des news du matin et le privait de son quota.
 

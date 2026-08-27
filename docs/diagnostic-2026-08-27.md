@@ -104,3 +104,26 @@ recherches Gmail obtient en quelques minutes.
 
 D'où les deux livrables complémentaires : `gmail/mailFilters.xml` pour le
 courrier à venir, et `gmail/backlog-sweep.md` pour l'arriéré.
+
+## Suite donnée
+
+Les trois routines ont d'abord été corrigées en place, le temps de rétablir le
+service. Elles ont ensuite été réimplémentées en code dans ce dépôt, où chaque
+garde-fou décrit ci-dessus est couvert par un test :
+
+| Bug | Correctif | Test |
+|---|---|---|
+| Collision de créneau | `recap.yml` à 6h/7h UTC, `tri-mail.yml` à 21h UTC | — |
+| `-label:` inopérant | `triage.already_sorted` lit `labelIds` | `TestAlreadySorted` |
+| Doublons de bilan | `recap.already_sent_today` interroge Gmail | `TestDuplicateGuard` |
+| Bilan hors délai | `recap.decide_mode`, en heure de Paris | `TestScheduleGuards` |
+| Décalage heure d'hiver | borne « avant 8h à Paris, ne rien faire » | `TestDaylightSaving` |
+
+Un bug supplémentaire, absent de l'analyse initiale, est apparu en écrivant le
+code : Gmail applique **tous** les filtres qui correspondent, sans notion
+d'ordre. Une protection placée en tête des règles ne protège donc rien côté
+serveur, contrairement au triage Python qui s'arrête à la première
+correspondance. Les filtres générés recopient désormais les protections en
+négatif (`filters.inherited_exclusions`, couvert par
+`TestExclusionInheritance`). Sans cela, un vrai message de recruteur LinkedIn
+contenant le mot « félicitez » aurait été archivé.

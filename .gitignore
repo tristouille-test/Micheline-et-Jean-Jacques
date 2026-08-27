@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets — ne jamais commiter
+credentials.json
+token.json
+.env
