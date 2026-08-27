@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>
+  <title>Filtres Gmail — tristanhautil@gmail.com</title>
+  <updated>2026-08-27T18:00:00Z</updated>
+  <author>
+    <name>Micheline et Jean-Jacques</name>
+  </author>
+  <id>tag:mail.google.com,2008:filters:mej-2026-08-27</id>
+
+  <!-- ================================================================ -->
+  <!-- BLOC 1 — PROTECTIONS                                             -->
+  <!-- Ces filtres passent en premier et protegent le courrier qui ne   -->
+  <!-- doit JAMAIS finir en spam ni etre archive automatiquement.       -->
+  <!-- ================================================================ -->
+
+  <entry>
+    <category term='filter'></category>
+    <title>Protection - famille et proches</title>
+    <id>tag:mail.google.com,2008:filter:mej0001</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='a.sotgiu@free.fr OR souliergs@gmail.com OR sotgiu.tristan@gmail.com OR astodge@icloud.com'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+    <apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>Protection - COLAS, alternance et ecole</title>
+    <id>tag:mail.google.com,2008:filter:mej0002</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='colas.com OR colasway.com OR eurovia.com OR univ-nantes.fr OR etu.univ-nantes.fr OR polytech.univ-nantes.fr'/>
+    <apps:property name='label' value='COLAS-École'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+    <apps:property name='shouldAlwaysMarkAsImportant' value='true'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>Protection - contenu paye fleckinho</title>
+    <id>tag:mail.google.com,2008:filter:mej0003</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='fleckinho.com'/>
+    <apps:property name='label' value='Contenu payé - à extraire'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>Protection - vrais messages LinkedIn (InMail recruteurs)</title>
+    <id>tag:mail.google.com,2008:filter:mej0004</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='messages-noreply@linkedin.com OR inmail-hit-reply@linkedin.com'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+  </entry>
+
+  <!-- ================================================================ -->
+  <!-- BLOC 2 — LE BRUIT LINKEDIN                                       -->
+  <!-- "Votre profil a ete vu 7 fois cette semaine" et compagnie.       -->
+  <!-- Deux entrees avec le meme critere : Gmail n'applique qu'un seul  -->
+  <!-- label par filtre, il en faut donc un seul par label voulu.       -->
+  <!-- ================================================================ -->
+
+  <entry>
+    <category term='filter'></category>
+    <title>LinkedIn bruit - label Notifs-Reseaux + archivage</title>
+    <id>tag:mail.google.com,2008:filter:mej0010</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='linkedin.com'/>
+    <apps:property name='hasTheWord' value='("consulté votre profil" OR "vues de votre profil" OR "viewed your profile" OR "profile views" OR "apparu dans les recherches" OR "apparaissez dans" OR "vous connaissez peut-être" OR "people you may know" OR "offres d&apos;emploi" OR "postes qui pourraient" OR "recommandé pour vous" OR "félicitez" OR "anniversaire de travail" OR "nouvelles de votre réseau" OR "votre réseau" OR "abonnés" OR "tendances" OR "a publié" OR "invitation en attente" OR "développez votre réseau")'/>
+    <apps:property name='doesNotHaveTheWord' value='from:messages-noreply@linkedin.com OR from:inmail-hit-reply@linkedin.com'/>
+    <apps:property name='label' value='Notifs-Réseaux'/>
+    <apps:property name='shouldArchive' value='true'/>
+    <apps:property name='shouldMarkAsRead' value='true'/>
+    <apps:property name='shouldNeverMarkAsImportant' value='true'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>LinkedIn bruit - flag pour la revue hebdo</title>
+    <id>tag:mail.google.com,2008:filter:mej0011</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='linkedin.com'/>
+    <apps:property name='hasTheWord' value='("consulté votre profil" OR "vues de votre profil" OR "viewed your profile" OR "profile views" OR "apparu dans les recherches" OR "apparaissez dans" OR "vous connaissez peut-être" OR "people you may know" OR "offres d&apos;emploi" OR "postes qui pourraient" OR "recommandé pour vous" OR "félicitez" OR "anniversaire de travail" OR "nouvelles de votre réseau" OR "votre réseau" OR "abonnés" OR "tendances" OR "a publié" OR "invitation en attente" OR "développez votre réseau")'/>
+    <apps:property name='doesNotHaveTheWord' value='from:messages-noreply@linkedin.com OR from:inmail-hit-reply@linkedin.com'/>
+    <apps:property name='label' value='À valider (suppr.)'/>
+  </entry>
+
+  <!-- ================================================================ -->
+  <!-- BLOC 3 — AUTRES RESEAUX SOCIAUX ET PLATEFORMES                   -->
+  <!-- ================================================================ -->
+
+  <entry>
+    <category term='filter'></category>
+    <title>Reseaux sociaux - label Notifs-Reseaux + archivage</title>
+    <id>tag:mail.google.com,2008:filter:mej0020</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='hasTheWord' value='category:social'/>
+    <apps:property name='doesNotHaveTheWord' value='from:messages-noreply@linkedin.com OR from:inmail-hit-reply@linkedin.com'/>
+    <apps:property name='label' value='Notifs-Réseaux'/>
+    <apps:property name='shouldArchive' value='true'/>
+    <apps:property name='shouldMarkAsRead' value='true'/>
+    <apps:property name='shouldNeverMarkAsImportant' value='true'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>Reseaux sociaux - flag pour la revue hebdo</title>
+    <id>tag:mail.google.com,2008:filter:mej0021</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='hasTheWord' value='category:social'/>
+    <apps:property name='doesNotHaveTheWord' value='from:messages-noreply@linkedin.com OR from:inmail-hit-reply@linkedin.com'/>
+    <apps:property name='label' value='À valider (suppr.)'/>
+  </entry>
+
+  <!-- ================================================================ -->
+  <!-- BLOC 4 — LA PUB                                                  -->
+  <!-- category:promotions est la classification que Gmail fait deja    -->
+  <!-- lui-meme. C'est le filtre a plus fort rendement du lot.          -->
+  <!-- ================================================================ -->
+
+  <entry>
+    <category term='filter'></category>
+    <title>Promotions - label Promos + archivage</title>
+    <id>tag:mail.google.com,2008:filter:mej0030</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='hasTheWord' value='category:promotions'/>
+    <apps:property name='doesNotHaveTheWord' value='from:fleckinho.com OR from:colas.com OR from:univ-nantes.fr OR from:etu.univ-nantes.fr OR from:colasway.com'/>
+    <apps:property name='label' value='Promos'/>
+    <apps:property name='shouldArchive' value='true'/>
+    <apps:property name='shouldMarkAsRead' value='true'/>
+    <apps:property name='shouldNeverMarkAsImportant' value='true'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>Promotions - flag pour la revue hebdo</title>
+    <id>tag:mail.google.com,2008:filter:mej0031</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='hasTheWord' value='category:promotions'/>
+    <apps:property name='doesNotHaveTheWord' value='from:fleckinho.com OR from:colas.com OR from:univ-nantes.fr OR from:etu.univ-nantes.fr OR from:colasway.com'/>
+    <apps:property name='label' value='À valider (suppr.)'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>Pub retail et coaching - expediteurs connus</title>
+    <id>tag:mail.google.com,2008:filter:mej0032</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='celio.com OR email.celio.com OR benjamindeleuze.fr'/>
+    <apps:property name='label' value='Promos'/>
+    <apps:property name='shouldArchive' value='true'/>
+    <apps:property name='shouldMarkAsRead' value='true'/>
+    <apps:property name='shouldNeverMarkAsImportant' value='true'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>Pub retail et coaching - flag pour la revue hebdo</title>
+    <id>tag:mail.google.com,2008:filter:mej0033</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='celio.com OR email.celio.com OR benjamindeleuze.fr'/>
+    <apps:property name='label' value='À valider (suppr.)'/>
+  </entry>
+
+  <!-- ================================================================ -->
+  <!-- BLOC 5 — TRANSACTIONNEL : on garde, mais hors de l'inbox         -->
+  <!-- ================================================================ -->
+
+  <entry>
+    <category term='filter'></category>
+    <title>Finance et crypto</title>
+    <id>tag:mail.google.com,2008:filter:mej0040</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='kraken.com OR okx.com OR mailer2.okx.com OR nexo.io OR ether.fi OR realt.co OR revolut.com OR paypal.com OR paypal.fr OR boursorama.com OR boursobank.com OR binance.com OR coinbase.com OR vancelian.com OR automata-network.com'/>
+    <apps:property name='label' value='Finance/Crypto'/>
+    <apps:property name='shouldArchive' value='true'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>Voyage et transport</title>
+    <id>tag:mail.google.com,2008:filter:mej0041</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='sncf.com OR sncf-connect.com OR connect.sncf OR monidentifiant.sncf OR opodo.fr OR opodo.com OR airfrance.fr OR transavia.com OR easyjet.com OR ryanair.com OR batikair.com OR iledefrance-mobilites.fr'/>
+    <apps:property name='label' value='Voyage'/>
+    <apps:property name='shouldArchive' value='true'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+  </entry>
+
+  <entry>
+    <category term='filter'></category>
+    <title>Factures et administratif</title>
+    <id>tag:mail.google.com,2008:filter:mej0042</id>
+    <updated>2026-08-27T18:00:00Z</updated>
+    <content></content>
+    <apps:property name='from' value='sosh.fr OR orange.fr OR octopusenergy.fr OR mygercop.com OR paysdelaloire.fr OR impots.gouv.fr OR ameli.fr OR googleplay-noreply@google.com OR payments-noreply@google.com OR no_reply@email.apple.com'/>
+    <apps:property name='label' value='Admin-Factures'/>
+    <apps:property name='shouldArchive' value='true'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+  </entry>
+
+  <!-- ================================================================ -->
+  <!-- OPTIONNEL — LE FILTRE AGRESSIF                                   -->
+  <!--                                                                  -->
+  <!-- A n'activer que si les filtres ci-dessus ne suffisent pas.       -->
+  <!-- Il attrape tout mail contenant un lien de desinscription, ce qui -->
+  <!-- inclut beaucoup de newsletters mais AUSSI du transactionnel      -->
+  <!-- legitime. Pour l'activer : retirer les deux lignes de commentaire -->
+  <!-- qui l'encadrent, puis reimporter le fichier.                     -->
+  <!--                                                                  -->
+  <!-- <entry>                                                          -->
+  <!--   <category term='filter'></category>                            -->
+  <!--   <title>Newsletters generiques</title>                          -->
+  <!--   <id>tag:mail.google.com,2008:filter:mej0050</id>               -->
+  <!--   <updated>2026-08-27T18:00:00Z</updated>                        -->
+  <!--   <content></content>                                            -->
+  <!--   <apps:property name='hasTheWord' value='("se désinscrire" OR "désinscription" OR "ne plus recevoir ces emails" OR "gérer mes préférences" OR "unsubscribe")'/> -->
+  <!--   <apps:property name='doesNotHaveTheWord' value='from:fleckinho.com OR from:colas.com OR from:colasway.com OR from:univ-nantes.fr OR from:etu.univ-nantes.fr OR from:a.sotgiu@free.fr OR from:souliergs@gmail.com OR category:personal'/> -->
+  <!--   <apps:property name='label' value='Promos'/>                   -->
+  <!--   <apps:property name='shouldArchive' value='true'/>             -->
+  <!--   <apps:property name='shouldMarkAsRead' value='true'/>          -->
+  <!-- </entry>                                                         -->
+
+</feed>
