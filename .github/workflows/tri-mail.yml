@@ -27,18 +27,35 @@ jobs:
       APPLY: ${{ (github.event_name == 'schedule' || inputs.apply) && '--apply' || '' }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Verifier que les secrets sont configures
+        id: secrets
+        env:
+          TOKEN: ${{ secrets.GMAIL_TOKEN_JSON }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::GMAIL_TOKEN_JSON n'est pas configure. Le workflow reste en attente, il n'y a rien a faire."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.secrets.outputs.ready == 'true'
         with:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+        if: steps.secrets.outputs.ready == 'true'
 
       # Remet les filtres natifs en phase avec config/rules.yaml. Sans
       # changement dans les regles, l'operation ne fait rien.
       - name: Synchroniser les filtres Gmail
+        if: steps.secrets.outputs.ready == 'true'
         run: python -m mej.cli filters $APPLY
 
       # Rattrape ce que les filtres n'ont pas attrape : les mails deja presents
       # avant leur installation, et les criteres trop souples pour un filtre.
       - name: Trier les mails recents
+        if: steps.secrets.outputs.ready == 'true'
         run: python -m mej.cli triage --query "in:inbox newer_than:3d" --limit 200 $APPLY

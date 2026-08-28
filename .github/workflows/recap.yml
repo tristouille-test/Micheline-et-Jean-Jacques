@@ -30,13 +30,29 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - name: Verifier que les secrets sont configures
+        id: secrets
+        env:
+          TOKEN: ${{ secrets.GMAIL_TOKEN_JSON }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::GMAIL_TOKEN_JSON n'est pas configure. Le workflow reste en attente, il n'y a rien a faire."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.secrets.outputs.ready == 'true'
         with:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+        if: steps.secrets.outputs.ready == 'true'
 
       - name: Rediger et envoyer le bilan
+        if: steps.secrets.outputs.ready == 'true'
         env:
           GMAIL_TOKEN_JSON: ${{ secrets.GMAIL_TOKEN_JSON }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
